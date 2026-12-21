@@ -33,17 +33,26 @@ Issues found during exploration:
 
 ![Calibration curves](figures/calibration.png)
 
-Interactive Weights & Biases report: [link](https://forge.coreweave.com/wandb/antoangi/hf-risk-12m/reports/Graphs-for-hf-risk-12m---VmlldzoxODQ2MDIxMg?accessToken=sywv7mk0tlo7e2guu68z2fl5ygm53l5lfyfwdgzbpptx4m7t28i5cl1ttv2cxaeo)
+Interactive Weights & Biases report: [link](REPLACE-WITH-WANDB-REPORT-LINK)
 
 - **Model choice: logistic regression.** The two models perform almost identically and their confidence intervals overlap heavily, so there is no evidence that boosting is better; the simpler, more interpretable model is preferred.
 - **Unseen hospital:** discrimination drops modestly on H3, and calibration breaks. Internally the model is well calibrated (46% predicted vs 46.5% observed), but on H3 it overestimates risk by about 10 percentage points (41% vs 31%), consistent with a lower event rate there. AUPRC is not comparable across hospitals because it depends on prevalence.
 
+## Follow-up: recalibration for H3
+The original logistic model is not retrained. Its H3 predictions are recalibrated on half of the H3 patients and checked on the other half (141 patients).
+
+| Version | Mean predicted | Observed | Calibration slope | AUROC | Brier |
+|---|---|---|---|---|---|
+| Original | 0.414 | 0.312 | 1.23 | 0.677 | 0.208 |
+| Intercept recalibrated | 0.309 | 0.312 | 1.23 | 0.677 | 0.198 |
+| Intercept + slope recalibrated | 0.309 | 0.312 | 1.62 | 0.677 | 0.200 |
+
+Intercept recalibration removes the overestimation and leaves AUROC unchanged. Also re-estimating the slope overfits with so few patients (the slope moves away from 1), so with little local data I would recalibrate the intercept only.
+
 ## Limitations and next steps
-- **Recalibration for H3:** the model should not be used at H3 as is. With local outcome data, recalibrate the intercept (and check the slope); this does not change AUROC.
-- **Censoring:** use a survival model (Cox, random survival forest; C-index and time-dependent calibration) or inverse probability of censoring weights, instead of excluding 27% of patients.
-- **Old measurements:** the last value may be years old; add days since last measurement for each lab.
-- **One visit per patient:** use all visits as prediction times, keeping the split at patient level.
-- **Further validation:** temporal validation (train on earlier, test on later index dates), subgroup performance (sex, age), and check that the NT-proBNP missing indicator behaves similarly across hospitals.
+- **Censoring:** use a survival model or inverse probability of censoring weights instead of excluding 27% of patients. Done in [project 02](../02-hf-survival/).
+- **One visit per patient, old measurements:** use all visits as prediction times with a patient-level split, and add days since the last measurement. Done in [project 03](../03-all-visits/), together with temporal validation and subgroups.
+- **Missing indicator across hospitals:** check that the NT-proBNP missing indicator behaves similarly in each hospital.
 - **Tuning:** no hyperparameter search was done; use nested cross-validation.
 - AUROCs are modest (about 0.61–0.68), and the data are synthetic.
 

@@ -35,10 +35,11 @@ My reasoning for each step, including what I got wrong at first and corrected.
 - **H3:** internally the model is well calibrated (46% predicted vs 46.5% observed), but on H3 it predicts 41% against 31% observed: about 10 percentage points too high. The ranking still works reasonably well, so the main problem is the intercept. The model should not be used at H3 before recalibration on local outcome data.
 - AUPRC is lower on H3 partly because the event rate is lower there; AUPRC depends on prevalence, so it is not comparable across hospitals, while AUROC is.
 
+## 9. Follow-up: recalibration for H3
+- The model is not retrained: I correct its H3 predictions. I need H3 patients with observed 12-month outcomes, so I split H3 in half: one half to estimate the correction, the other to check it. Checking on another hospital would be wrong, since the correction is specific to H3.
+- Intercept recalibration brought the mean prediction from 41% to 31% (observed 31%) with AUROC unchanged. Re-estimating the slope as well made it worse on the check set: with about 140 patients, the extra parameter overfits. With little local data, intercept only.
+
 ## What I would do next
-- Recalibrate for H3 with local outcomes: intercept first, then slope if needed, checked on separate data.
 - Survival analysis with all patients, including the censored ones.
 - Use all visits as prediction times, with a patient-level split; add a temporal validation and subgroup results (sex, age).
 - Check whether the NT-proBNP missing indicator behaves the same way in each hospital.
-
-See you at the next project!!
