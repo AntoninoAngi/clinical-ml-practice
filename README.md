@@ -17,8 +17,9 @@ The focus is on the decisions that make clinical models trustworthy rather than 
 | 01 | [12-month risk of heart-failure hospitalization or death](01-hf-risk-12m/) | prediction time and leakage, informative missingness, unit harmonization across hospitals, evaluation on an unseen hospital, calibration and local recalibration |
 | 02 | [12-month risk with survival analysis](02-hf-survival/) | censoring, (time, event) target, Cox vs random survival forest vs boosting, C-index, 12-month calibration with Kaplan–Meier |
 | 03 | [Every visit as a prediction time](03-all-visits/) | several rows per patient, grouped split, cluster bootstrap, temporal validation, subgroup performance |
+| 04 | [Federated learning across three hospitals](04-federated/) | federated preprocessing statistics, FedAvg vs local vs centralized, non-IID hospitals, per-site evaluation, personalization with a local intercept |
 
-More projects will follow (federated learning across hospitals, sequence models on patient events).
+More projects will follow (sequence models on patient events).
 
 ## Repository structure
 Each project folder contains:
