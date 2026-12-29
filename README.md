@@ -18,8 +18,9 @@ The focus is on the decisions that make clinical models trustworthy rather than 
 | 02 | [12-month risk with survival analysis](02-hf-survival/) | censoring, (time, event) target, Cox vs random survival forest vs boosting, C-index, 12-month calibration with Kaplan–Meier |
 | 03 | [Every visit as a prediction time](03-all-visits/) | several rows per patient, grouped split, cluster bootstrap, temporal validation, subgroup performance |
 | 04 | [Federated learning across three hospitals](04-federated/) | federated preprocessing statistics, FedAvg vs local vs centralized, non-IID hospitals, per-site evaluation, personalization with a local intercept |
+| 05 | [A small BEHRT-style foundation model](05-behrt-lite/) | tokenizing patient histories, masked pre-training, Cox-loss fine-tuning, pre-training ablation, learning curve, benchmark against hand-crafted features |
 
-More projects will follow (sequence models on patient events).
+More projects will follow (Transformer vs state-space models on long histories, a simulated clinical trial).
 
 ## Repository structure
 Each project folder contains:
